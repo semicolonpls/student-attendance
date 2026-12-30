@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RollCall — Student Attendance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LOGIN PAGE -->
+  <section id="login-view" class="auth-page" aria-label="Sign in">
+    <div class="auth-shell">
+      <div class="auth-brand-panel">
+        <div class="brand-logo">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+          </span>
+          <span class="brand-name">RollCall</span>
+        </div>
+
+        <div class="auth-hero">
+          <h1>Attendance tracking, simplified.</h1>
+          <p>
+            Record daily class roll calls in seconds, review attendance histories,
+            and spot trends before students fall behind.
+          </p>
+        </div>
+
+        <div class="auth-features">
+          <div class="auth-feature">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <div>
+              <strong>Fast Daily Roll Call</strong>
+              <span>Mark Present, Absent, Late, or Excused with bulk shortcuts.</span>
+            </div>
+          </div>
+          <div class="auth-feature">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <div>
+              <strong>Instant Attendance Reports</strong>
+              <span>Switch between daily logs, student summaries, and matrix views.</span>
+            </div>
+          </div>
+          <div class="auth-feature">
+            <span class="feature-dot" aria-hidden="true"></span>
+            <div>
+              <strong>Local Persistence &amp; Export</strong>
+              <span>Saves automatically in your browser and exports cleanly to CSV.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-form-panel">
+        <div class="auth-card">
+          <div class="auth-mobile-logo brand-logo">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </span>
+            <span class="brand-name">RollCall</span>
+          </div>
+
+          <div class="auth-tabs" role="tablist" aria-label="Account mode">
+            <button type="button" class="auth-tab is-active" data-auth-tab="signin" role="tab" aria-selected="true">
+              Sign in
+            </button>
+            <button type="button" class="auth-tab" data-auth-tab="signup" role="tab" aria-selected="false">
+              Create account
+            </button>
+          </div>
+
+          <!-- Sign In Form -->
+          <form id="signin-form" class="auth-form" novalidate>
+            <div class="auth-heading">
+              <h2>Welcome back</h2>
+              <p>Sign in with your instructor or administrator account.</p>
+            </div>
+
+            <div id="signin-error" class="form-alert is-hidden" role="alert"></div>
+
+            <div class="field">
+              <label for="signin-email">Email address</label>
+              <input
+                id="signin-email"
+                name="email"
+                type="email"
+                autocomplete="username"
+                placeholder="teacher@school.edu"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="signin-password">Password</label>
+              <div class="input-with-action">
+                <input
+                  id="signin-password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Enter your password"
+                  required
+                />
+                <button type="button" class="input-action-btn" data-toggle-password="signin-password" aria-label="Show password">
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input id="remember-me" type="checkbox" checked />
+              <span>Keep me signed in on this browser</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+
+            <div class="demo-box">
+              <div class="demo-box-header">
+                <span>Demo accounts</span>
+                <span class="demo-badge">Local mode</span>
+              </div>
+              <div class="demo-buttons">
+                <button type="button" class="demo-chip" data-fill-demo="teacher">
+                  <strong>Teacher</strong>
+                  <span>teacher@school.edu · teacher123</span>
+                </button>
+                <button type="button" class="demo-chip" data-fill-demo="admin">
+                  <strong>Admin</strong>
+                  <span>admin@school.edu · admin123</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Sign Up Form -->
+          <form id="signup-form" class="auth-form is-hidden" novalidate>
+            <div class="auth-heading">
+              <h2>Create an account</h2>
+              <p>Add a local account to manage classes and record attendance.</p>
+            </div>
+
+            <div id="signup-error" class="form-alert is-hidden" role="alert"></div>
+
+            <div class="field">
+              <label for="signup-name">Full name</label>
+              <input
+                id="signup-name"
+                name="name"
+                type="text"
+                placeholder="e.g. Jordan Rivera"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="signup-email">Email address</label>
+              <input
+                id="signup-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@school.edu"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="signup-role">Role</label>
+              <select id="signup-role" name="role">
+                <option value="Teacher">Teacher</option>
+                <option value="Admin">Administrator</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="signup-password">Password</label>
+              <div class="input-with-action">
+                <input
+                  id="signup-password"
+                  name="password"
+                  type="password"
+                  autocomplete="new-password"
+                  placeholder="At least 6 characters"
+                  required
+                />
+                <button type="button" class="input-action-btn" data-toggle-password="signup-password" aria-label="Show password">
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Create account &amp; sign in</button>
+          </form>
+
+          <p class="auth-footnote">
+            Note: Accounts and attendance records are stored locally in this browser for demo use.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION -->
+  <div id="app-view" class="app-shell is-hidden">
+    <!-- Mobile backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop is-hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-top">
+        <div class="brand-logo sidebar-logo">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+          </span>
+          <span class="brand-name">RollCall</span>
+        </div>
+
+        <nav class="nav-list">
+          <button type="button" class="nav-item is-active" data-nav="record">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+              <rect x="8" y="2" width="8" height="4" rx="1" />
+              <path d="M9 14l2 2 4-4" />
+            </svg>
+            <span>Record Attendance</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="view">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+            <span>View Attendance</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-header">
+            <span>Classes</span>
+            <button type="button" id="btn-add-class-sidebar" class="icon-btn" title="Add class" aria-label="Add class">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+            </button>
+          </div>
+          <div id="sidebar-class-list" class="class-quick-list"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div id="user-avatar" class="avatar avatar-indigo">MS</div>
+          <div class="user-meta">
+            <strong id="user-name">User</strong>
+            <span id="user-role">Teacher</span>
+          </div>
+        </div>
+        <button type="button" id="btn-logout" class="btn btn-ghost btn-block logout-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Sign out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="btn-mobile-menu" class="icon-btn mobile-only" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">Record Attendance</h1>
+            <p id="page-subtitle" class="page-subtitle">Mark daily attendance for a class and save your session.</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="btn-reset-demo" class="btn btn-ghost btn-sm" title="Restore sample classes and records">
+            Reset demo data
+          </button>
+          <button type="button" id="btn-add-student" class="btn btn-secondary btn-sm">
+            + Add student
+          </button>
+        </div>
+      </header>
+
+      <!-- RECORD ATTENDANCE PAGE -->
+      <section id="page-record" class="page-section">
+        <div class="card toolbar-card">
+          <div class="toolbar-grid">
+            <div class="field field-compact">
+              <label for="record-class">Class</label>
+              <select id="record-class"></select>
+            </div>
+
+            <div class="field field-compact">
+              <label for="record-date">Date</label>
+              <div class="date-nav">
+                <button type="button" id="btn-prev-day" class="btn btn-secondary btn-icon" title="Previous day" aria-label="Previous day">‹</button>
+                <input id="record-date" type="date" />
+                <button type="button" id="btn-next-day" class="btn btn-secondary btn-icon" title="Next day" aria-label="Next day">›</button>
+                <button type="button" id="btn-today" class="btn btn-ghost btn-sm">Today</button>
+              </div>
+            </div>
+
+            <div class="field field-compact field-search">
+              <label for="record-search">Find student</label>
+              <input id="record-search" type="search" placeholder="Search by name or ID..." />
+            </div>
+          </div>
+
+          <div class="session-status-bar">
+            <div class="session-info">
+              <span id="session-badge" class="status-pill pill-neutral">New session</span>
+              <span id="session-meta" class="muted-text"></span>
+            </div>
+            <div class="bulk-actions">
+              <button type="button" id="btn-mark-all-present" class="btn btn-ghost btn-sm">Mark all present</button>
+              <button type="button" id="btn-mark-all-absent" class="btn btn-ghost btn-sm">Mark all absent</button>
+              <button type="button" id="btn-clear-session" class="btn btn-ghost btn-sm">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Counters -->
+        <div class="kpi-grid kpi-grid-5">
+          <div class="kpi-card">
+            <span class="kpi-label">Students</span>
+            <strong id="rec-kpi-total" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card kpi-present">
+            <span class="kpi-label">Present</span>
+            <strong id="rec-kpi-present" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card kpi-absent">
+            <span class="kpi-label">Absent</span>
+            <strong id="rec-kpi-absent" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card kpi-late">
+            <span class="kpi-label">Late</span>
+            <strong id="rec-kpi-late" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card kpi-excused">
+            <span class="kpi-label">Excused</span>
+            <strong id="rec-kpi-excused" class="kpi-value">0</strong>
+          </div>
+        </div>
+
+        <!-- Roster Card -->
+        <div class="card table-card">
+          <div class="table-card-header">
+            <div>
+              <h2 id="roster-title">Class Roster</h2>
+              <p id="roster-subtitle" class="muted-text">Select a status for each student, then save attendance.</p>
+            </div>
+            <div class="save-cluster">
+              <span id="unsaved-indicator" class="unsaved-dot is-hidden">Unsaved changes</span>
+              <button type="button" id="btn-save-attendance" class="btn btn-primary">
+                Save attendance
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 110px;">Student ID</th>
+                  <th>Student</th>
+                  <th style="width: 340px;">Status</th>
+                  <th>Note</th>
+                  <th style="width: 56px;"></th>
+                </tr>
+              </thead>
+              <tbody id="record-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="record-empty" class="empty-state is-hidden">
+            <p class="empty-title">No students found</p>
+            <p class="empty-text">Try clearing your search or add a student to this class.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW ATTENDANCE PAGE -->
+      <section id="page-view" class="page-section is-hidden">
+        <div class="card toolbar-card">
+          <div class="filter-grid">
+            <div class="field field-compact">
+              <label for="filter-class">Class</label>
+              <select id="filter-class"></select>
+            </div>
+            <div class="field field-compact">
+              <label for="filter-from">From date</label>
+              <input id="filter-from" type="date" />
+            </div>
+            <div class="field field-compact">
+              <label for="filter-to">To date</label>
+              <input id="filter-to" type="date" />
+            </div>
+            <div class="field field-compact">
+              <label for="filter-status">Status</label>
+              <select id="filter-status">
+                <option value="all">All statuses</option>
+                <option value="present">Present</option>
+                <option value="absent">Absent</option>
+                <option value="late">Late</option>
+                <option value="excused">Excused</option>
+              </select>
+            </div>
+            <div class="field field-compact field-search">
+              <label for="filter-search">Search student</label>
+              <input id="filter-search" type="search" placeholder="Name, ID, or note..." />
+            </div>
+          </div>
+
+          <div class="session-status-bar">
+            <div class="subtab-group" role="tablist" aria-label="Report view mode">
+              <button type="button" class="subtab is-active" data-view-tab="daily" role="tab" aria-selected="true">Daily records</button>
+              <button type="button" class="subtab" data-view-tab="summary" role="tab" aria-selected="false">Student summary</button>
+              <button type="button" class="subtab" data-view-tab="matrix" role="tab" aria-selected="false">Attendance matrix</button>
+            </div>
+
+            <div class="bulk-actions">
+              <button type="button" id="btn-clear-filters" class="btn btn-ghost btn-sm">Clear filters</button>
+              <button type="button" id="btn-print" class="btn btn-secondary btn-sm">Print</button>
+              <button type="button" id="btn-export-csv" class="btn btn-primary btn-sm">Export CSV</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary KPIs -->
+        <div class="kpi-grid kpi-grid-4">
+          <div class="kpi-card">
+            <span class="kpi-label">Attendance rate</span>
+            <strong id="view-kpi-rate" class="kpi-value">0%</strong>
+            <span class="kpi-sub">Present + Late / total entries</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Recorded entries</span>
+            <strong id="view-kpi-entries" class="kpi-value">0</strong>
+            <span id="view-kpi-sessions" class="kpi-sub">0 sessions</span>
+          </div>
+          <div class="kpi-card kpi-absent">
+            <span class="kpi-label">Absences</span>
+            <strong id="view-kpi-absent" class="kpi-value">0</strong>
+            <span id="view-kpi-late" class="kpi-sub">0 late · 0 excused</span>
+          </div>
+          <div class="kpi-card kpi-warn">
+            <span class="kpi-label">Below 80%</span>
+            <strong id="view-kpi-atrisk" class="kpi-value">0</strong>
+            <span class="kpi-sub">Students needing follow-up</span>
+          </div>
+        </div>
+
+        <!-- Daily Records Panel -->
+        <div id="view-panel-daily" class="card table-card">
+          <div class="table-card-header">
+            <div>
+              <h2>Daily Attendance Records</h2>
+              <p id="daily-subtitle" class="muted-text">Showing all matching records.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Class</th>
+                  <th>Student</th>
+                  <th>Status</th>
+                  <th>Note</th>
+                  <th>Recorded by</th>
+                  <th style="width: 72px;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="daily-tbody"></tbody>
+            </table>
+          </div>
+          <div id="daily-empty" class="empty-state is-hidden">
+            <p class="empty-title">No attendance records match</p>
+            <p class="empty-text">Adjust the date range or filters, or record a new session.</p>
+          </div>
+        </div>
+
+        <!-- Student Summary Panel -->
+        <div id="view-panel-summary" class="card table-card is-hidden">
+          <div class="table-card-header">
+            <div>
+              <h2>Student Summary</h2>
+              <p class="muted-text">Click any student row to inspect their complete attendance history.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Class</th>
+                  <th class="num-col">Present</th>
+                  <th class="num-col">Late</th>
+                  <th class="num-col">Absent</th>
+                  <th class="num-col">Excused</th>
+                  <th style="width: 190px;">Attendance Rate</th>
+                </tr>
+              </thead>
+              <tbody id="summary-tbody"></tbody>
+            </table>
+          </div>
+          <div id="summary-empty" class="empty-state is-hidden">
+            <p class="empty-title">No student summaries available</p>
+            <p class="empty-text">Try widening the filters or recording attendance first.</p>
+          </div>
+        </div>
+
+        <!-- Matrix Panel -->
+        <div id="view-panel-matrix" class="card table-card is-hidden">
+          <div class="table-card-header">
+            <div>
+              <h2>Attendance Matrix</h2>
+              <p class="muted-text">Compact overview by student and recorded date.</p>
+            </div>
+            <div class="matrix-legend">
+              <span class="legend-item"><span class="m-badge m-present">P</span> Present</span>
+              <span class="legend-item"><span class="m-badge m-late">L</span> Late</span>
+              <span class="legend-item"><span class="m-badge m-absent">A</span> Absent</span>
+              <span class="legend-item"><span class="m-badge m-excused">E</span> Excused</span>
+            </div>
+          </div>
+          <div id="matrix-wrap" class="table-wrap"></div>
+          <div id="matrix-empty" class="empty-state is-hidden">
+            <p class="empty-title">Select a class to inspect the matrix</p>
+            <p class="empty-text">If no records exist in the selected range, record attendance to populate this grid.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD STUDENT -->
+  <div id="modal-student" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-student-title">
+    <div class="modal-backdrop" data-close-modal="modal-student"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-student-title">Add Student</h3>
+        <button type="button" class="icon-btn" data-close-modal="modal-student" aria-label="Close">×</button>
+      </div>
+      <form id="form-student" class="modal-body">
+        <div class="field">
+          <label for="new-student-class">Class</label>
+          <select id="new-student-class" required></select>
+        </div>
+        <div class="field">
+          <label for="new-student-id">Student ID</label>
+          <input id="new-student-id" type="text" placeholder="e.g. STU-1042" required />
+        </div>
+        <div class="field">
+          <label for="new-student-name">Full name</label>
+          <input id="new-student-name" type="text" placeholder="e.g. Priya Nair" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-student">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD CLASS -->
+  <div id="modal-class" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-class-title">
+    <div class="modal-backdrop" data-close-modal="modal-class"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-class-title">Add Class</h3>
+        <button type="button" class="icon-btn" data-close-modal="modal-class" aria-label="Close">×</button>
+      </div>
+      <form id="form-class" class="modal-body">
+        <div class="field">
+          <label for="new-class-code">Class code</label>
+          <input id="new-class-code" type="text" placeholder="e.g. BIO-102" required />
+        </div>
+        <div class="field">
+          <label for="new-class-name">Class name</label>
+          <input id="new-class-name" type="text" placeholder="e.g. Introduction to Biology" required />
+        </div>
+        <div class="field">
+          <label for="new-class-schedule">Schedule (optional)</label>
+          <input id="new-class-schedule" type="text" placeholder="e.g. Mon / Wed · 10:00 AM" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-class">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create class</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: STUDENT DETAIL -->
+  <div id="modal-student-detail" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="detail-student-name">
+    <div class="modal-backdrop" data-close-modal="modal-student-detail"></div>
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="detail-student-name">Student Name</h3>
+          <p id="detail-student-meta" class="muted-text"></p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="modal-student-detail" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="detail-kpis" class="detail-stats"></div>
+        <div class="table-wrap detail-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Note</th>
+                <th>Recorded by</th>
+              </tr>
+            </thead>
+            <tbody id="detail-history-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
